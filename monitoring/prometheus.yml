@@ -1,0 +1,49 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+  # Discord Music Bot metrics
+  - job_name: 'discord-music-bot'
+    static_configs:
+      - targets: ['bot:9090']
+    scrape_interval: 30s
+    metrics_path: /metrics
+    
+  # Lavalink metrics (if enabled)
+  - job_name: 'lavalink'
+    static_configs:
+      - targets: ['lavalink:2333']
+    scrape_interval: 30s
+    metrics_path: /metrics
+    
+  # PostgreSQL metrics
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres_exporter:9187']
+    scrape_interval: 30s
+    
+  # Redis metrics  
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis_exporter:9121']
+    scrape_interval: 30s
+    
+  # Node exporter for system metrics
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node_exporter:9100']
+    scrape_interval: 30s
+    
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
